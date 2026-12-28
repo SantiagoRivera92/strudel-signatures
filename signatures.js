@@ -1,0 +1,20 @@
+// const { shamisen, acid303, marimba } = await import('https://cdn.jsdelivr.net/gh/SantiagoRivera92/strudel-signatures@main/signatures.js')
+
+export const shamisen = x => x.sound("gm_shamisen")
+  .attack(0.001).decay(0.16).sustain(0.18).release(0.06)
+  .superimpose(y => y.sound("pulse")
+    .attack(0.001).decay(0.045).sustain(0).release(0.025).velocity(0.32))
+  .hpf(280).lpf(6500)
+  .superimpose(x => x.sound("sawtooth")
+    .hpf(2500).lpf(12000).clip(0.4).postgain(0.25))
+
+export const acid303 = x => x.sound("sawtooth").clip(0.8)
+  .attack(0.004).decay(0.14).sustain(0.2).release(0.03)
+  .ftype("24db").lpq(9)
+  .lpenv("[3 1 1.5 1 3.5 1 2 1 1 3 1 1.5 4 1 2.5 1]").lpd(0.1)
+  .velocity("[1 .65 .75 .6 1 .65 .8 .6 .7 1 .6 .75 1 .65 .85 .7]")
+  .distort(1.2).hpf(220).orbit(3).room(0.25).roomsize(2)
+
+export const marimba = (x, bpm = 132) => x.sound("gm_marimba").clip(0.5)
+  .hpf(250).lpf(3500)
+  .delay(0.25).delaytime(60 / bpm * 0.75).delayfeedback(0.35)
