@@ -1,4 +1,4 @@
-// const { fade, shamisen, acid303, marimba, supersawPad, supersawLead, subSine, stereoVoice, tr909Kit, tr909Kick, tr909Snare, tr909Clap, tr909Hats, tr909OpenHat, tr909Ride, tr909Crash, noiseHit, whiteRiser, pinkWind, pulseLead, pulsePluck, gm_epianoPluck, gm_epianoStab, gm_synthBass1, gm_synthBass2, gm_vibraphone, gm_padWarm, gm_synthStrings, gm_nylonGuitar, gm_twangGuitar, gm_tremoloGuitar, gm_whistle, gm_harmonica, gm_trumpet, gm_choir, gm_celesta, gm_tubularBells } = await import('https://cdn.jsdelivr.net/gh/SantiagoRivera92/strudel-signatures@main/signatures.js')
+// const { fade, shamisen, acid303, marimba, reese, supersawPad, supersawLead, subSine, stereoVoice, tr909Kit, tr909Kick, tr909Snare, tr909Clap, tr909Hats, tr909OpenHat, tr909Ride, tr909Crash, noiseHit, whiteRiser, pinkWind, pulseLead, pulsePluck, gm_epianoPluck, gm_epianoStab, gm_synthBass1, gm_synthBass2, gm_vibraphone, gm_padWarm, gm_synthStrings, gm_nylonGuitar, gm_twangGuitar, gm_tremoloGuitar, gm_whistle, gm_harmonica, gm_trumpet, gm_choir, gm_celesta, gm_tubularBells } = await import('https://cdn.jsdelivr.net/gh/SantiagoRivera92/strudel-signatures@main/signatures.js')
 
 export const fade = saw => (start, end, mult, section, pat) =>
   pat.gain(saw.range(start, end).slow(section).mul(mult))
@@ -95,3 +95,8 @@ export const gm_celesta = x => x.sound("gm_celesta")
   .hpf(700).lpf(8000).room(0.6).pan(0.72)
 export const gm_tubularBells = x => x.sound("gm_tubular_bells")
   .hpf(250).room(0.8)
+
+export const reese = x => x.sound("sawtooth")
+  .decay(0.18).sustain(0.55).release(0.05)
+  .hpf(100).lpq(3).shape(0.3).orbit(2)
+  .superimpose(y => y.detune(15).pan(0.75).stack(y.detune(-15).pan(0.25)))
