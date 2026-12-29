@@ -1,4 +1,16 @@
-// const { fade, shamisen, acid303, marimba, reese, supersawPad, supersawLead, subSine, stereoVoice, tr909Kit, tr909Kick, tr909Snare, tr909Clap, tr909Hats, tr909OpenHat, tr909Ride, tr909Crash, noiseHit, whiteRiser, pinkWind, pulseLead, pulsePluck, gm_epianoPluck, gm_epianoStab, gm_synthBass1, gm_synthBass2, gm_vibraphone, gm_padWarm, gm_synthStrings, gm_nylonGuitar, gm_twangGuitar, gm_tremoloGuitar, gm_whistle, gm_harmonica, gm_trumpet, gm_choir, gm_celesta, gm_tubularBells } = await import('https://cdn.jsdelivr.net/gh/SantiagoRivera92/strudel-signatures@main/signatures.js')
+// const { fade, shamisen, acid303, marimba, reese, supersawPad, supersawLead, subSine, stereoVoice, tr909Kit, tr909Kick, tr909Snare, tr909Clap, tr909Hats, tr909OpenHat, tr909Ride, tr909Crash, noiseHit, whiteRiser, pinkWind, pulseLead, pulsePluck, gm_epianoPluck, gm_epianoStab, gm_synthBass1, gm_synthBass2, gm_vibraphone, gm_padWarm, gm_synthStrings, gm_nylonGuitar, gm_twangGuitar, gm_tremoloGuitar, hm2Guitar, hm2GuitarMesa, gm_whistle, gm_harmonica, gm_trumpet, gm_choir, gm_celesta, gm_tubularBells } = await import('https://cdn.jsdelivr.net/gh/SantiagoRivera92/strudel-signatures@main/signatures.js')
+
+// Boss HM-2 Full Rig NAM captures (Tone3000, amrinbastomi), pre-rendered to
+// 48 kHz multisamples. `hm2Guitar` = BHM2_5150 (brighter), `hm2GuitarMesa` =
+// BHM2_5150_MESA4X12OS (bigger/darker cabinet).
+const hm2SampleMap = {
+  E2: 'e2.wav', A2: 'a2.wav', D3: 'd3.wav', G3: 'g3.wav', C4: 'c4.wav',
+  F4: 'f4.wav', 'A#4': 'as4.wav', 'D#5': 'ds5.wav', 'G#5': 'gs5.wav', 'C#6': 'cs6.wav',
+}
+if (globalThis.samples) {
+  globalThis.samples({ hm2_guitar: hm2SampleMap }, new URL('samples/hm2/5150/', import.meta.url).href)
+  globalThis.samples({ hm2_guitar_mesa: hm2SampleMap }, new URL('samples/hm2/mesa/', import.meta.url).href)
+}
 
 export const fade = saw => (start, end, mult, section, pat) =>
   pat.gain(saw.range(start, end).slow(section).mul(mult))
@@ -80,6 +92,10 @@ export const gm_twangGuitar = x => x.sound("gm_electric_guitar_clean").clip(0.55
   .hpf(400).shape(0.2).pan(0.75).orbit(4)
 export const gm_tremoloGuitar = x => x.sound("gm_electric_guitar_clean").clip(0.18)
   .hpf(500).lpf(4200).room(0.5).pan(0.32)
+export const hm2Guitar = x => x.sound("hm2_guitar")
+  .clip(1).release(0.04)
+export const hm2GuitarMesa = x => x.sound("hm2_guitar_mesa")
+  .clip(1).release(0.04)
 export const gm_whistle = x => x.sound("gm_whistle").vib(5.5).vibmod(0.25)
   .attack(0.02).release(0.15).hpf(500).lpf(7000).room(0.6).size(5).orbit(3).postgain(0.86)
 export const gm_harmonica = x => x.sound("gm_harmonica").vib(6).vibmod(0.35)
