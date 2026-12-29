@@ -51,8 +51,8 @@ export const subSine = x => x.sound("sine")
   .hpf(30).lpf(150).shape(0.2).orbit(2)
 
 export const stereoVoice = (stack, sound, spread = 0.38, det = 30, level = 1) => x => stack(
-  x.apply(sound).detune(-det / 2).pan(0.5 - spread).postgain(level),
-  x.apply(sound).detune(det / 2).pan(0.5 + spread).late(0.008).postgain(level)
+  x.add(globalThis.note(-det / 200)).apply(sound).pan(0.5 - spread).postgain(level),
+  x.add(globalThis.note(det / 200)).apply(sound).pan(0.5 + spread).postgain(level)
 )
 
 export const tr909Kit = x => x.bank("RolandTR909")
