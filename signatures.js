@@ -51,8 +51,12 @@ export const subSine = x => x.sound("sine")
   .hpf(30).lpf(150).shape(0.2).orbit(2)
 
 export const stereoVoice = (stack, sound, spread = 0.38, det = 30, level = 1) => x => stack(
-  x.add(globalThis.note(-det / 200)).apply(sound).pan(0.5 - spread).postgain(level),
-  x.add(globalThis.note(det / 200)).apply(sound).pan(0.5 + spread).postgain(level)
+  x.add(globalThis.note(-det / 200)).apply(sound)
+    .fmap(v => ({ ...v, pan: Math.max(0, Math.min(1, (typeof v.pan === 'number' ? v.pan : 0.5) - spread)) }))
+    .postgain(level),
+  x.add(globalThis.note(det / 200)).apply(sound)
+    .fmap(v => ({ ...v, pan: Math.max(0, Math.min(1, (typeof v.pan === 'number' ? v.pan : 0.5) + spread)) }))
+    .postgain(level)
 )
 
 export const tr909Kit = x => x.bank("RolandTR909")
@@ -115,4 +119,5 @@ export const gm_tubularBells = x => x.sound("gm_tubular_bells")
 export const reese = x => x.sound("sawtooth")
   .decay(0.18).sustain(0.55).release(0.05)
   .hpf(100).lpq(3).shape(0.3).orbit(2)
-  .superimpose(y => y.detune(15).pan(0.75).stack(y.detune(-15).pan(0.25)))
+  .superimpose(y => y.add(globalThis.note(0.15)).pan(0.75)
+    .stack(y.add(globalThis.note(-0.15)).pan(0.25)))
